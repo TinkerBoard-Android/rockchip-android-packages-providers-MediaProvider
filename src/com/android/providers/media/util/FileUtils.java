@@ -1016,20 +1016,39 @@ public class FileUtils {
     public static final String[] DEFAULT_FOLDER_NAMES;
     static {
         if (SdkLevel.isAtLeastS()) {
-            DEFAULT_FOLDER_NAMES = new String[]{
-                    Environment.DIRECTORY_MUSIC,
-                    Environment.DIRECTORY_PODCASTS,
-                    Environment.DIRECTORY_RINGTONES,
-                    Environment.DIRECTORY_ALARMS,
-                    Environment.DIRECTORY_NOTIFICATIONS,
-                    Environment.DIRECTORY_PICTURES,
-                    Environment.DIRECTORY_MOVIES,
-                    Environment.DIRECTORY_DOWNLOADS,
-                    Environment.DIRECTORY_DCIM,
-                    Environment.DIRECTORY_DOCUMENTS,
-                    Environment.DIRECTORY_AUDIOBOOKS,
-                    Environment.DIRECTORY_RECORDINGS,
-            };
+            String productName = SystemProperties.get("ro.build.product", "None");
+            if (productName.equals("Sanden_VM") || productName.equals("Sanden_CM")) {
+                DEFAULT_FOLDER_NAMES = new String[]{
+                        Environment.DIRECTORY_MUSIC,
+                        Environment.DIRECTORY_PODCASTS,
+                        Environment.DIRECTORY_RINGTONES,
+                        Environment.DIRECTORY_ALARMS,
+                        Environment.DIRECTORY_NOTIFICATIONS,
+                        Environment.DIRECTORY_PICTURES,
+                        Environment.DIRECTORY_MOVIES,
+                        Environment.DIRECTORY_DOWNLOADS,
+                        Environment.DIRECTORY_DCIM,
+                        Environment.DIRECTORY_DOCUMENTS,
+                        Environment.DIRECTORY_AUDIOBOOKS,
+                        Environment.DIRECTORY_RECORDINGS,
+                        "sanden",
+                };
+            } else {
+                DEFAULT_FOLDER_NAMES = new String[]{
+                        Environment.DIRECTORY_MUSIC,
+                        Environment.DIRECTORY_PODCASTS,
+                        Environment.DIRECTORY_RINGTONES,
+                        Environment.DIRECTORY_ALARMS,
+                        Environment.DIRECTORY_NOTIFICATIONS,
+                        Environment.DIRECTORY_PICTURES,
+                        Environment.DIRECTORY_MOVIES,
+                        Environment.DIRECTORY_DOWNLOADS,
+                        Environment.DIRECTORY_DCIM,
+                        Environment.DIRECTORY_DOCUMENTS,
+                        Environment.DIRECTORY_AUDIOBOOKS,
+                        Environment.DIRECTORY_RECORDINGS,
+                };
+            }
         } else {
             DEFAULT_FOLDER_NAMES = new String[]{
                     Environment.DIRECTORY_MUSIC,

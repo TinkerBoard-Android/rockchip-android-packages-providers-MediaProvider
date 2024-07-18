@@ -224,6 +224,7 @@ import android.os.Parcelable;
 import android.os.Process;
 import android.os.RemoteException;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.os.Trace;
 import android.os.UserHandle;
 import android.os.UserManager;
@@ -3935,9 +3936,18 @@ public class MediaProvider extends ContentProvider {
         int defaultMediaType = FileColumns.MEDIA_TYPE_NONE;
         String defaultPrimary = Environment.DIRECTORY_DOWNLOADS;
         String defaultSecondary = null;
-        List<String> allowedPrimary = Arrays.asList(
-                Environment.DIRECTORY_DOWNLOADS,
-                Environment.DIRECTORY_DOCUMENTS);
+        String productName = SystemProperties.get("ro.build.product", "None");
+        List<String> allowedPrimary;
+        if (productName.equals("Sanden_VM") || productName.equals("Sanden_CM")) {
+                allowedPrimary = Arrays.asList(
+                        Environment.DIRECTORY_DOWNLOADS,
+                        Environment.DIRECTORY_DOCUMENTS, "sanden");
+        } else {
+                allowedPrimary = Arrays.asList(
+                        Environment.DIRECTORY_DOWNLOADS,
+                        Environment.DIRECTORY_DOCUMENTS);
+        }
+
         switch (match) {
             case AUDIO_MEDIA:
             case AUDIO_MEDIA_ID:
